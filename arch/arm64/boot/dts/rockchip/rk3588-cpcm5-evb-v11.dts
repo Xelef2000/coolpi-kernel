@@ -411,6 +411,13 @@
 	status = "okay";
 };
 
+&power {
+	power-domain@RK3588_PD_AUDIO {
+		/* Audio power-off can time out during unused MCLK cleanup. */
+		rockchip,always-on;
+	};
+};
+
 &sdhci {
 	bus-width = <8>;
 	no-sdio;
